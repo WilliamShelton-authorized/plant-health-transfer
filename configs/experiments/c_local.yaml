@@ -1,0 +1,8 @@
+experiments:
+  full: {}
+  global_only:
+    model:
+      fusion: global
+  mean_local:
+    model:
+      fusion: mean

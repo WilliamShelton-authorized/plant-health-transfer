@@ -1,0 +1,11 @@
+experiments:
+  standard_ce:
+    loss:
+      kind: ce
+  random_sampling:
+    train:
+      sampling: random
+  ce_equivalent:
+    loss:
+      kind: hierarchical
+      disease_weight: ce_equivalent

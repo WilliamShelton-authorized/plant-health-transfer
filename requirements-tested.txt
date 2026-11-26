@@ -1,0 +1,8 @@
+# Publication verified with Python 3.12; CUDA training used Torch 2.7.0+cu126.
+torch==2.7.0
+torchvision==0.22.0
+numpy==1.26.4
+scikit-learn==1.5.1
+PyYAML==6.0.1
+Pillow==10.4.0
+matplotlib==3.9.2

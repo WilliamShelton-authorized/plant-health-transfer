@@ -1,0 +1,45 @@
+seed: 0
+run_root: runs
+experiment: full
+stage: disease
+protocol:
+  id: dda4220-v2
+  purpose: production
+init_species: runs/species_dino_seed0/species_base.pt
+data:
+  root: data/raw
+  manifest: data/manifests/plantwild.csv
+  taxonomy: data/metadata/plantwild_taxonomy.json
+  species_classes: data/metadata/species.json
+  image_size: 224
+  release: data/metadata/data_release.json
+  review_decision: data/metadata/review_decision.json
+model:
+  backbone:
+    name: dinov2
+    pretrained: true
+    weights: weights/dinov2_vits14.pth
+  adaptation: lora
+  fusion: guided
+  attention_dim: 128
+  lora:
+    rank: 8
+    alpha: 16
+    dropout: 0.0
+loss:
+  kind: hierarchical
+  disease_weight: 1.0
+train:
+  device: cuda
+  epochs: 20
+  batch_size: 32
+  grad_accum_steps: 1
+  grad_clip: 1.0
+  workers: 4
+  lr_backbone: 0.0001
+  lr_head: 0.001
+  weight_decay: 0.0001
+  lora_weight_decay: 0.0
+  warmup_epochs: 1
+  sampling: host_balanced
+  amp: true

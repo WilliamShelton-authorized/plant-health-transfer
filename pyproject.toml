@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dda4220-plant-health"
+version = "0.2.6"
+description = "Two-stage DINOv2 plant identity and global-local disease recognition"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.3,<3", "torchvision>=0.18,<1", "numpy>=1.26,<3",
+  "scikit-learn>=1.4,<2", "PyYAML>=6,<7", "Pillow>=10,<13",
+  "matplotlib>=3.8,<4"
+]
+
+[project.scripts]
+plant-train = "plant_health.training.train:main"
+plant-eval = "plant_health.evaluation.evaluate:main"
+plant-prepare = "plant_health.datasets.prepare:main"
+plant-analyze = "plant_health.evaluation.analyze:main"
+plant-predict = "plant_health.evaluation.predict:main"
+plant-bootstrap = "plant_health.experiments.bootstrap:main"
+plant-handoff = "plant_health.experiments.handoff:main"
+plant-baselines = "plant_health.experiments.baselines:main"
+plant-objectives = "plant_health.experiments.objectives:main"
+plant-team-audit = "plant_health.experiments.team_audit:main"
+plant-export = "plant_health.models.export:main"
+
+plant-experiment = "plant_health.experiments.workflow:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"plant_health" = ["_vendor/**/LICENSE*", "_vendor/UPSTREAM.json"]

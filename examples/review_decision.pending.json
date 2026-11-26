@@ -1,0 +1,17 @@
+{
+  "status": "pending",
+  "data_release_id": null,
+  "reviewers": {
+    "A": null,
+    "D": null
+  },
+  "duplicate_review_complete": false,
+  "duplicate_decisions_reference": null,
+  "label_space": {
+    "raw_classes": 89,
+    "healthy_classes": null,
+    "diseased_classes": null,
+    "coarse_classes": null
+  },
+  "note": "Fill after review; do not copy provisional counts as approved labels. Record the actual checks, exclusions, data version and review status."
+}

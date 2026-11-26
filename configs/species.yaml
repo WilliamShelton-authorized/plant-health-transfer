@@ -1,0 +1,12 @@
+base: common.yaml
+experiment: species_dino
+stage: species
+init_species: null
+data:
+  manifest: data/manifests/plantnet.csv
+model:
+  adaptation: lora
+  fusion: global
+train:
+  epochs: 10
+  sampling: random

@@ -1,0 +1,80 @@
+experiments:
+  species_resnet50:
+    stage: species
+    init_species: null
+    model:
+      backbone:
+        name: resnet50
+        weights: weights/resnet50.pth
+      adaptation: full
+  species_convnext_tiny:
+    stage: species
+    init_species: null
+    model:
+      backbone:
+        name: convnext_tiny
+        weights: weights/convnext_tiny.pth
+      adaptation: full
+  linear_probe:
+    model:
+      adaptation: linear
+      fusion: global
+    loss:
+      kind: ce
+    train:
+      sampling: random
+  lora_global:
+    model:
+      adaptation: lora
+      fusion: global
+    loss:
+      kind: ce
+    train:
+      sampling: random
+  resnet50:
+    init_species: runs/species_resnet50_seed0/species_base.pt
+    model:
+      backbone:
+        name: resnet50
+        weights: weights/resnet50.pth
+      adaptation: full
+      fusion: global
+    loss:
+      kind: ce
+    train:
+      sampling: random
+  convnext_tiny:
+    init_species: runs/species_convnext_tiny_seed0/species_base.pt
+    model:
+      backbone:
+        name: convnext_tiny
+        weights: weights/convnext_tiny.pth
+      adaptation: full
+      fusion: global
+    loss:
+      kind: ce
+    train:
+      sampling: random
+  no_species:
+    init_species: null
+  direct_lora_global:
+    init_species: null
+    model:
+      adaptation: lora
+      fusion: global
+    loss:
+      kind: ce
+    train:
+      sampling: random
+  lora_mean_low_lr: &mean_low_lr
+    model:
+      adaptation: lora
+      fusion: mean
+    loss:
+      kind: ce
+    train:
+      sampling: random
+      lr_backbone: 0.00002
+  direct_lora_mean_low_lr:
+    <<: *mean_low_lr
+    init_species: null

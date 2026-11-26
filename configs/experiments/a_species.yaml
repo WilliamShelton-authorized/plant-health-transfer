@@ -1,0 +1,15 @@
+experiments:
+  species_dino:
+    stage: species
+    init_species: null
+    model:
+      backbone:
+        name: dinov2
+      adaptation: lora
+  species_linear_probe:
+    stage: species
+    init_species: null
+    model:
+      backbone:
+        name: dinov2
+      adaptation: linear

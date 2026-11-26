@@ -1,0 +1,46 @@
+[
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "dinov2/models/vision_transformer.py"
+  },
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "dinov2/layers/attention.py"
+  },
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "dinov2/layers/block.py"
+  },
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "dinov2/layers/drop_path.py"
+  },
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "dinov2/layers/layer_scale.py"
+  },
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "dinov2/layers/mlp.py"
+  },
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "dinov2/layers/patch_embed.py"
+  },
+  {
+    "repository": "facebookresearch/dinov2",
+    "path": "LICENSE"
+  },
+  {
+    "repository": "microsoft/LoRA",
+    "path": "loralib/layers.py"
+  },
+  {
+    "repository": "microsoft/LoRA",
+    "path": "loralib/__init__.py"
+  },
+  {
+    "repository": "microsoft/LoRA",
+    "path": "LICENSE.md"
+  }
+]
